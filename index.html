@@ -222,6 +222,7 @@
     }
 
     function updateEnemies() {
+      if (gameOver || win) return;
       enemies.forEach(e => {
         if (!e.alive) return;
         e.x += e.vx;
@@ -256,6 +257,7 @@
     }
 
     function updateCoins() {
+      if (gameOver || win) return;
       coins.forEach(c => {
         if (c.collected) return;
         const cx = c.x - c.r, cy = c.y - c.r, cs = c.r * 2;
@@ -267,6 +269,7 @@
     }
 
     function updateFlag() {
+      if (gameOver || win) return;
       if (rectOverlap(player.x, player.y, player.w, player.h,
                       flag.x, flag.y, flag.w, flag.h)) {
         win = true;
