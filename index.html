@@ -452,7 +452,7 @@
       ctx.fillText(`SCORE: ${score}`, 20, 30);
 
       ctx.fillStyle = '#ff6b6b';
-      ctx.fillText(`LIVES: ${'♥'.repeat(lives)}`, W / 2 - 60, 30);
+      ctx.fillText(`LIVES: ${'♥'.repeat(Math.max(0, lives))}`, W / 2 - 60, 30);
 
       ctx.fillStyle = '#ffd700';
       const remaining = coins.filter(c => !c.collected).length;
